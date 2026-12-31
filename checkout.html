@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Các bước thanh toán đơn hàng.">
+  <title>Thanh toán | Product Shop</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d3fbb'/><path d='M8 12h16l-1 13H9zM12 12a4 4 0 018 0' fill='none' stroke='white' stroke-width='2.5'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top" aria-label="Điều hướng chính">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Product Shop</a>
+      <a class="btn btn-outline-primary" href="cart.html">Giỏ hàng <span class="badge" id="cart-count">0</span></a>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <h1 class="mb-4">Thanh toán</h1>
+
+    <ol class="steps" id="steps" aria-label="Các bước thanh toán">
+      <li data-for="shipping">Giao hàng</li>
+      <li data-for="payment">Thanh toán</li>
+      <li data-for="review">Xác nhận</li>
+      <li data-for="done">Hoàn tất</li>
+    </ol>
+
+    <div id="empty" class="panel text-center py-5" hidden>
+      <h2 class="h4">Giỏ hàng đang trống</h2>
+      <p>Chọn vài sản phẩm rồi quay lại đây để thanh toán.</p>
+      <a class="btn btn-primary" href="index.html">Xem sản phẩm</a>
+    </div>
+
+    <div class="row g-4" id="checkout" hidden>
+      <div class="col-lg-8">
+        <!-- Bước 1: thông tin giao hàng -->
+        <section class="panel" data-step="shipping" hidden>
+          <h2 class="h4 mb-3" tabindex="-1">Thông tin giao hàng</h2>
+          <form id="shipping-form" novalidate>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="name">Họ và tên</label>
+                <input class="form-control" id="name" name="name" type="text" autocomplete="name" pattern=".*\S.*" aria-describedby="name-error" required>
+                <div class="invalid-feedback" id="name-error">Vui lòng nhập họ và tên.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="phone">Số điện thoại</label>
+                <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="0[0-9]{9}" aria-describedby="phone-error" required>
+                <div class="invalid-feedback" id="phone-error">Số điện thoại gồm 10 chữ số, bắt đầu bằng 0.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+                <div class="invalid-feedback" id="email-error">Vui lòng nhập email hợp lệ, ví dụ ten@example.com.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="address">Địa chỉ</label>
+                <input class="form-control" id="address" name="address" type="text" autocomplete="street-address" pattern=".*\S.*" aria-describedby="address-error" required>
+                <div class="invalid-feedback" id="address-error">Vui lòng nhập số nhà, tên đường và phường/xã.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="city">Tỉnh/Thành phố</label>
+                <input class="form-control" id="city" name="city" type="text" autocomplete="address-level1" pattern=".*\S.*" aria-describedby="city-error" required>
+                <div class="invalid-feedback" id="city-error">Vui lòng nhập tỉnh hoặc thành phố.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="note">Ghi chú (không bắt buộc)</label>
+                <textarea class="form-control" id="note" name="note" rows="2" maxlength="300"></textarea>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-link" href="cart.html">Quay lại giỏ hàng</a>
+              <button class="btn btn-primary btn-lg" type="submit">Chọn cách thanh toán</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Bước 2: phương thức thanh toán -->
+        <section class="panel" data-step="payment" hidden>
+          <h2 class="h4 mb-3" tabindex="-1">Phương thức thanh toán</h2>
+          <form id="payment-form">
+            <label class="option">
+              <input class="form-check-input" type="radio" name="payment" value="cod" checked>
+              <span><strong>Thanh toán khi nhận hàng</strong><br>Trả tiền mặt cho nhân viên giao hàng.</span>
+            </label>
+            <label class="option">
+              <input class="form-check-input" type="radio" name="payment" value="bank">
+              <span><strong>Chuyển khoản ngân hàng</strong><br>Chuyển khoản sau khi cửa hàng xác nhận đơn.</span>
+            </label>
+            <div class="actions">
+              <a class="btn btn-link" href="#shipping">Quay lại</a>
+              <button class="btn btn-primary btn-lg" type="submit">Kiểm tra đơn hàng</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Bước 3: xác nhận -->
+        <section class="panel" data-step="review" hidden>
+          <h2 class="h4 mb-3" tabindex="-1">Xác nhận đơn hàng</h2>
+          <dl class="review">
+            <dt>Người nhận <a href="#shipping">Sửa</a></dt>
+            <dd id="review-shipping"></dd>
+            <dt>Thanh toán <a href="#payment">Sửa</a></dt>
+            <dd id="review-payment"></dd>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-link" href="#payment">Quay lại</a>
+            <button class="btn btn-primary btn-lg" type="button" id="place-order">Đặt hàng</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-4">
+        <section class="panel summary" aria-labelledby="summary-title">
+          <h2 class="h5" id="summary-title">Đơn hàng của bạn</h2>
+          <ul class="list-unstyled" id="order-items"></ul>
+          <p class="line"><span>Phí giao hàng</span> <span>Miễn phí</span></p>
+          <p class="line total mb-0"><span>Tổng cộng</span> <strong id="order-total"></strong></p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bước 4: hoàn tất -->
+    <section class="panel done" id="done" hidden>
+      <h2 tabindex="-1">Đặt hàng thành công</h2>
+      <p>Cảm ơn <strong id="done-name"></strong>. Mã đơn hàng của bạn là <strong id="done-id"></strong>.</p>
+      <ul class="list-unstyled" id="done-items"></ul>
+      <p class="line total"><span>Tổng cộng</span> <strong id="done-total"></strong></p>
+      <p class="line flex-wrap"><span>Thanh toán</span> <span id="done-payment"></span></p>
+      <p class="alert alert-info">Đây là trang minh họa: đơn hàng chỉ được tạo trên trình duyệt, không có giao dịch thật.</p>
+      <a class="btn btn-primary" href="index.html">Tiếp tục mua hàng</a>
+    </section>
+  </main>
+
+  <script src="js/cart-store.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

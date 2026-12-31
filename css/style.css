@@ -1,0 +1,134 @@
+:root {
+  --blue: #1d3fbb;
+  --ink: #171c2e;
+  --line: #dfe3ec;
+  --sale: #c22a1f;
+  --bs-font-sans-serif: "Lexend", system-ui, sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: #f4f6fa;
+}
+
+h1 { font-size: clamp(1.6rem, 4vw, 2.25rem); font-weight: 600; letter-spacing: -.02em; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.sort { display: flex; align-items: center; gap: .75rem; white-space: nowrap; }
+
+@media (max-width: 575.98px) {
+  .sort { width: 100%; }
+}
+
+/* Thẻ sản phẩm */
+.product {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.photo { position: relative; width: 100%; aspect-ratio: 1; }
+.photo img { width: 100%; height: 100%; padding: 8%; object-fit: contain; }
+.discount {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  padding: .15rem .5rem;
+  border-radius: 6px;
+  background: var(--sale);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: .875rem; border-top: 1px solid var(--line); }
+.info p { margin: 0; }
+.brand, .rating { color: #59627a; font-size: .8rem; }
+.title { margin: .25rem 0 .4rem; font-size: 1rem; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.info .prices { margin-top: auto; padding-top: .75rem; font-variant-numeric: tabular-nums; }
+.price { font-size: 1.15rem; font-weight: 600; }
+.old-price { color: #59627a; font-size: .85rem; }
+
+/* Phân trang */
+.pagination { --bs-pagination-color: var(--blue); --bs-pagination-hover-color: var(--blue); --bs-pagination-focus-color: var(--blue); --bs-pagination-active-bg: var(--blue); --bs-pagination-active-border-color: var(--blue); gap: .25rem; }
+.page-link { display: grid; place-items: center; min-width: 2.5rem; height: 2.5rem; padding: 0 .5rem; border-radius: 8px !important; }
+
+/* Dùng chung */
+[hidden] { display: none !important; }
+a { color: var(--blue); }
+h2:focus { outline: none; }
+.navbar { border-bottom: 1px solid var(--line); background: #fff; }
+.navbar-brand { font-weight: 600; }
+.badge { background: var(--blue); }
+.btn-outline-primary:hover .badge { background: #fff; color: var(--blue); }
+.btn-primary {
+  --bs-btn-bg: var(--blue);
+  --bs-btn-border-color: var(--blue);
+  --bs-btn-hover-bg: #17339a;
+  --bs-btn-hover-border-color: #17339a;
+  --bs-btn-active-bg: #122a80;
+  --bs-btn-active-border-color: #122a80;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--blue);
+  --bs-btn-border-color: var(--blue);
+  --bs-btn-hover-bg: var(--blue);
+  --bs-btn-hover-border-color: var(--blue);
+  --bs-btn-active-bg: var(--blue);
+}
+#top { scroll-margin-top: 5rem; }
+.product .add { width: 100%; margin-top: .75rem; padding-inline: .25rem; font-size: .9rem; }
+.toast { background: #fff; }
+
+.panel { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.line { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+.line > :last-child { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.line > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.total { align-items: baseline; padding-top: .75rem; border-top: 1px solid var(--line); }
+.total strong { font-size: 1.35rem; font-weight: 600; }
+@media (min-width: 992px) {
+  .summary { position: sticky; top: 5.5rem; }
+}
+
+/* Giỏ hàng */
+.cart-item { display: flex; gap: 1rem; padding: 1.25rem 0; }
+.cart-item:first-child { padding-top: 0; }
+.cart-item:last-child { padding-bottom: 0; }
+.cart-item + .cart-item { border-top: 1px solid var(--line); }
+.cart-item img { flex-shrink: 0; object-fit: contain; }
+.details { flex: 1; min-width: 0; }
+.unit-price, .stock-note { margin: 0 0 .6rem; color: #59627a; font-size: .85rem; }
+.stock-note { margin: .4rem 0 0; color: var(--sale); }
+.stepper { display: flex; align-items: center; }
+.stepper .btn { width: 2.5rem; height: 2.5rem; padding: 0; }
+.quantity { min-width: 2.75rem; text-align: center; font-variant-numeric: tabular-nums; }
+.side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.remove { padding: .4rem 0; color: var(--sale); }
+@media (max-width: 575.98px) {
+  .cart-item { flex-wrap: wrap; }
+  .cart-item img { width: 64px; height: 64px; }
+  .side { flex-direction: row; align-items: center; width: 100%; }
+}
+
+/* Các bước thanh toán */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: 0 0 1.5rem; padding: 0; list-style: none; counter-reset: step; }
+.steps li { padding-top: .6rem; border-top: 4px solid var(--line); color: #59627a; font-size: clamp(.72rem, 2.6vw, 1rem); counter-increment: step; }
+.steps li::before { content: counter(step) ". "; }
+.steps .complete, .steps [aria-current] { border-color: var(--blue); color: var(--ink); }
+.steps [aria-current] { font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.5rem; }
+.actions .btn-link { padding-left: 0; }
+@media (max-width: 575.98px) {
+  .actions .btn { width: 100%; }
+}
+.option { display: flex; gap: .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.option + .option { margin-top: .75rem; }
+.option .form-check-input { flex-shrink: 0; }
+.option:has(:checked) { border-color: var(--blue); background: #f2f5ff; }
+.form-check-input:checked { border-color: var(--blue); background-color: var(--blue); }
+.review dt { display: flex; justify-content: space-between; font-weight: 600; }
+.review dd { margin-bottom: 1.25rem; white-space: pre-line; overflow-wrap: anywhere; }
+.done { max-width: 640px; margin: 0 auto; }
+
+/* Ô nhập nền trắng để không giống trạng thái bị khóa */
+.form-control, .form-select { background-color: #fff; }
+.btn-link { --bs-btn-color: var(--blue); --bs-btn-hover-color: #17339a; --bs-btn-active-color: #17339a; }
+.btn.remove { color: var(--sale); }

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Danh sách sản phẩm có phân trang, sắp xếp và giỏ hàng, dùng dữ liệu từ DummyJSON.">
+  <title>Danh sách sản phẩm | Product Shop</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d3fbb'/><path d='M8 12h16l-1 13H9zM12 12a4 4 0 018 0' fill='none' stroke='white' stroke-width='2.5'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top" aria-label="Điều hướng chính">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Product Shop</a>
+      <a class="btn btn-outline-primary" href="cart.html">Giỏ hàng <span class="badge" id="cart-count">0</span></a>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <header class="toolbar mb-4" id="top">
+      <div>
+        <h1 class="mb-1">Danh sách sản phẩm</h1>
+        <p class="mb-0 text-secondary" id="summary" role="status">Đang tải sản phẩm…</p>
+      </div>
+      <div class="sort">
+        <label for="sort" class="form-label mb-0">Sắp xếp theo</label>
+        <select id="sort" class="form-select">
+          <option value="default">Mặc định</option>
+          <option value="price-asc">Giá thấp đến cao</option>
+          <option value="price-desc">Giá cao đến thấp</option>
+          <option value="discount">Giảm giá nhiều</option>
+        </select>
+      </div>
+    </header>
+
+    <div id="error" class="alert alert-danger" role="alert" hidden>
+      <p class="mb-2">Không tải được sản phẩm. Hãy kiểm tra kết nối mạng rồi thử lại.</p>
+      <button type="button" class="btn btn-danger btn-sm" id="retry">Thử lại</button>
+    </div>
+
+    <ul id="products" class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4 list-unstyled"></ul>
+
+    <nav aria-label="Phân trang sản phẩm" class="mt-4 mt-lg-5">
+      <ul id="pagination" class="pagination justify-content-center mb-0"></ul>
+    </nav>
+  </main>
+
+  <template id="product-template">
+    <li class="col">
+      <article class="product h-100">
+        <div class="photo">
+          <img alt="" loading="lazy" width="300" height="300">
+          <span class="discount"></span>
+        </div>
+        <div class="info">
+          <p class="brand"></p>
+          <h2 class="title"></h2>
+          <p class="rating"></p>
+          <p class="prices"><strong class="price"></strong> <s class="old-price"></s></p>
+          <button type="button" class="btn btn-primary add">Thêm vào giỏ</button>
+        </div>
+      </article>
+    </li>
+  </template>
+
+  <template id="skeleton-template">
+    <li class="col" aria-hidden="true">
+      <div class="product h-100 placeholder-glow">
+        <div class="photo placeholder"></div>
+        <div class="info">
+          <span class="placeholder col-5 mb-2"></span>
+          <span class="placeholder col-10 mb-2"></span>
+          <span class="placeholder col-6"></span>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast" id="added-toast" role="status" aria-live="polite" data-bs-delay="4000">
+      <div class="toast-body">
+        <p class="mb-2" id="added-message"></p>
+        <a href="cart.html">Xem giỏ hàng</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>
